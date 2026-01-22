@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Single File Web Sample</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background: white;
+      padding: 2rem;
+      border-radius: 8px;
+      width: 300px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    input {
+      width: 100%;
+      padding: 8px;
+      margin: 10px 0;
+    }
+
+    button {
+      padding: 8px 12px;
+      border: none;
+      background: #007bff;
+      color: white;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>Welcome 👋</h1>
+    <p>Enter your name and click the button.</p>
+
+    <input type="text" id="nameInput" placeholder="Your name" />
+    <button onclick="greetUser()">Greet Me</button>
+
+    <p id="message"></p>
+  </div>
+
+  <script>
+    function greetUser() {
+      const name = document.getElementById("nameInput").value;
+      const message = document.getElementById("message");
+
+      if (name.trim() === "") {
+        message.textContent = "Please enter your name.";
+        message.style.color = "red";
+      } else {
+        message.textContent = `Hello, ${name}! Nice to meet you 😊`;
+        message.style.color = "green";
+      }
+    }
+  </script>
+</body>
+</html>
